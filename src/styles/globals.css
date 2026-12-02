@@ -1,11 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./budgety.css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+	/* Plus Jakarta Sans everywhere (landing page, toasts, popovers); loaded in app/layout.tsx. */
+	font-family: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 	line-height: 1.5;
 	font-weight: 400;
 
@@ -147,13 +149,13 @@ body {
 	--color-danger: var(--danger);
 	--color-danger-surface: var(--danger-surface);
 
-	/* Typefaces (self-hosted via next/font; vars set on <html>). */
-	--font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-	--font-display: var(--font-sora), var(--font-manrope), sans-serif;
+	/* Typefaces (self-hosted via next/font; --font-jakarta set on <html>). */
+	--font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ── Typography base ────────────────────────────────────────────────────
-   Manrope for body, Sora for display headings, tabular figures everywhere
+   Plus Jakarta Sans throughout, tabular figures everywhere
    (a money app lines its digits up). */
 body {
 	font-family: var(--font-sans);

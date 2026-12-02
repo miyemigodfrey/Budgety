@@ -1,20 +1,14 @@
 import "@/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
-import { Sora, Manrope } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "./providers";
 
-// Self-hosted (no CDN) — Sora for display headings, Manrope for body text.
-const sora = Sora({
+// App typeface from the redesign (budgety.css reads --font-jakarta).
+const jakarta = Plus_Jakarta_Sans({
 	subsets: ["latin"],
-	weight: ["500", "600", "700"],
-	variable: "--font-sora",
-	display: "swap",
-});
-const manrope = Manrope({
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	variable: "--font-manrope",
+	weight: ["400", "500", "600", "700", "800"],
+	variable: "--font-jakarta",
 	display: "swap",
 });
 
@@ -58,10 +52,7 @@ export default function RootLayout({
 	return (
 		// suppressHydrationWarning: the script above mutates <html>'s className
 		// before React hydrates, which would otherwise warn on every load.
-		<html
-			lang="en"
-			suppressHydrationWarning
-			className={`${sora.variable} ${manrope.variable}`}>
+		<html lang="en" className={jakarta.variable} suppressHydrationWarning>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
