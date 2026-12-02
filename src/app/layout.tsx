@@ -1,7 +1,22 @@
 import "@/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
+import { Sora, Manrope } from "next/font/google";
 import { Providers } from "./providers";
+
+// Self-hosted (no CDN) — Sora for display headings, Manrope for body text.
+const sora = Sora({
+	subsets: ["latin"],
+	weight: ["500", "600", "700"],
+	variable: "--font-sora",
+	display: "swap",
+});
+const manrope = Manrope({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	variable: "--font-manrope",
+	display: "swap",
+});
 
 export const metadata: Metadata = {
 	applicationName: "Budgety",
@@ -28,8 +43,8 @@ export const viewport: Viewport = {
 	maximumScale: 1,
 	viewportFit: "cover",
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#eaf1fc" },
-		{ media: "(prefers-color-scheme: dark)", color: "#080d18" },
+		{ media: "(prefers-color-scheme: light)", color: "#eef1f8" },
+		{ media: "(prefers-color-scheme: dark)", color: "#0e1322" },
 	],
 };
 
@@ -43,7 +58,10 @@ export default function RootLayout({
 	return (
 		// suppressHydrationWarning: the script above mutates <html>'s className
 		// before React hydrates, which would otherwise warn on every load.
-		<html lang="en" suppressHydrationWarning>
+		<html
+			lang="en"
+			suppressHydrationWarning
+			className={`${sora.variable} ${manrope.variable}`}>
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>

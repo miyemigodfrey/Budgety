@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import SpaceBar from "./SpaceBar";
@@ -13,6 +14,7 @@ export default function AppContainer({
 	children: React.ReactNode;
 }) {
 	const { activeSpaceId } = useSpace();
+	const location = useLocation();
 
 	return (
 		<PinLockGate>
@@ -24,11 +26,15 @@ export default function AppContainer({
 				<div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0 md:ml-56 lg:ml-64">
 					<SpaceBar />
 					{/* Keying on the active space remounts the page subtree on a switch,
-					    so every page's fetch effect re-runs and picks up the new scope. */}
+					    so every page's fetch effect re-runs and picks up the new scope.
+					    Keying the inner wrapper on the route replays the entrance on
+					    navigation without re-running those fetches. */}
 					<main
 						key={activeSpaceId ?? "all"}
 						className="flex-1 md:overflow-y-auto p-2 md:p-6">
-						{children}
+						<div key={location.pathname} className="animate-rise">
+							{children}
+						</div>
 					</main>
 
 					<Navbar />

@@ -31,8 +31,10 @@ export default function Sidebar() {
 							to={item.url}
 							aria-current={isActive ? "page" : undefined}
 							className={cn(
-								"flex w-full items-center gap-3 px-4 py-3 rounded-lg transition",
-								isActive ? "bg-brand text-brand-foreground" : "hover:bg-muted",
+								"flex w-full items-center gap-3 px-4 py-3 rounded-xl transition-all",
+								isActive
+									? "bg-brand text-brand-foreground glow-brand"
+									: "hover:bg-muted hover:translate-x-0.5",
 							)}>
 							<Icon size={18} />
 							<span>{item.label}</span>
