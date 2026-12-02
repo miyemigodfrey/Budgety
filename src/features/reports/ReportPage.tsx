@@ -281,7 +281,7 @@ export default function ReportPage() {
 							</div>
 						</div>
 
-						<div className="g" style={{ gap: 32 }}>
+						<div className="g g-roomy">
 							<div className="chart" style={span({ d: 7, t: 12 })}>
 								<div className="between">
 									<p className="card-t">Totals per {gran.unit}</p>

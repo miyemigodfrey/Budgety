@@ -576,7 +576,19 @@
    instead of letting four labels spill out of a narrow card. */
 .seg-block .seg-i { min-width: 0; padding: 0 8px; }
 .app textarea.input { height: auto; min-height: 88px; padding: 10px 14px; resize: vertical; }
+/* Wider gutters for a grid with two big panels (Reports summary). A class,
+   not an inline style, so phones can shrink it: 12 columns means 11 column
+   gaps, and 11 × 32px alone is wider than a phone card. */
+.g.g-roomy { gap: 32px; }
+/* Shopping list totals: three tiles in a row on tablet and up. */
+.shop-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 639px) {
+	.g.g-roomy { gap: 24px 12px; }
+	/* Three amounts can't share a phone row at a readable size, so Planned
+	   and Spent sit side by side and Difference takes the full row below. */
+	.shop-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+	.shop-stats > :last-child { grid-column: 1 / -1; }
+	.shop-stats .amt-md { font-size: 16px; }
 	.app.scrim { align-items: flex-end; padding: 0; }
 	.mtop .space-sw { min-width: 0; max-width: 55%; }
 }

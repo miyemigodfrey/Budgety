@@ -282,7 +282,9 @@ export default function ProfilePage() {
 						<span className="ic-tile neutral">
 							<ShieldCheck className="ic" />
 						</span>
-						<span className="li-main">
+						{/* The min width makes the buttons wrap below the text on a
+						    phone instead of squeezing it to one word per line. */}
+						<span className="li-main" style={{ minWidth: 200 }}>
 							<span className="li-t">PIN</span>
 							<span className="li-s">
 								{pinStatus ?? <span className="sk" style={{ height: 12, width: 160 }} />}

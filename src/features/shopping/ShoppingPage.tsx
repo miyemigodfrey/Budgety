@@ -43,6 +43,7 @@ const tile: React.CSSProperties = {
 	border: "1px solid var(--border)",
 	borderRadius: 12,
 	padding: "12px 14px",
+	minWidth: 0,
 };
 
 export default function ShoppingPage() {
@@ -357,15 +358,9 @@ export default function ShoppingPage() {
 									</p>
 								</div>
 							</div>
-							<div
-								style={span(
-									{ d: 7, t: 12 },
-									{
-										display: "grid",
-										gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-										gap: 10,
-									},
-								)}>
+							{/* Grid columns live in budgety.css (.shop-stats) so phones
+							    can switch to two columns. */}
+							<div className="shop-stats" style={span({ d: 7, t: 12 })}>
 								<div className="stack-sm" style={tile}>
 									<span className="t-over">Planned</span>
 									<span className="amt amt-md">{formatCurrency(totalPlanned)}</span>
